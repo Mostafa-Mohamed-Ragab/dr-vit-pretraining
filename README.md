@@ -79,7 +79,7 @@ See `CITATION.cff`. Archived version: Zenodo DOI [to be added after the first re
 
 ## Contact
 
-Mostafa M. Ragab (corresponding author), mostafa.mohamed111999@gmail.com. Questions and bug reports: GitHub issues on this repository.
+Mostafa M. Ragab (corresponding author), mostafa.m.ragab@f-eng.tanta.edu.eg. Questions and bug reports: GitHub issues on this repository.
 
 ## Licence
 
