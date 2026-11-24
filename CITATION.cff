@@ -5,27 +5,33 @@ authors:
   - family-names: Ragab
     given-names: Mostafa M.
     affiliation: "Computer and Automatic Control Department, Faculty of Engineering, Tanta University"
-    email: mostafa.mohamed111999@gmail.com
+    email: mostafa.m.ragab@f-eng.tanta.edu.eg
   - family-names: Sarhan
-    given-names: "[first name]"
+    given-names: Amany M.
     affiliation: "Faculty of Engineering, Tanta University"
   - family-names: Elshenawwy
-    given-names: "[first name]"
+    given-names: Nada M.
     affiliation: "Faculty of Engineering, Tanta University"
   - family-names: Elkholy
-    given-names: "[first name]"
+    given-names: Amr M.
     affiliation: "Faculty of Engineering, Tanta University"
 license: MIT
-version: "1.0.0"
-date-released: "2026-12-01"
+version: "1.0.1"
+date-released: "2026-11-24"
 repository-code: "https://github.com/Mostafa-Mohamed-Ragab/dr-vit-pretraining"
-# doi: 10.5281/zenodo.[filled in by Zenodo after the first release]
+doi: 10.5281/zenodo.24501710
 preferred-citation:
   type: article
   title: "Deep Learning with Vision Transformers for Diabetic Retinopathy Grading from Fundus Images: A Controlled Cross-Dataset Comparison of Retinal Foundation Models and General Pretraining"
   authors:
     - family-names: Ragab
       given-names: Mostafa M.
+    - family-names: Sarhan
+      given-names: Amany M.
+    - family-names: Elshenawwy
+      given-names: Nada M.
+    - family-names: Elkholy
+      given-names: Amr M.
   journal: "BMC Medical Imaging"
   year: 2026
   status: submitted
