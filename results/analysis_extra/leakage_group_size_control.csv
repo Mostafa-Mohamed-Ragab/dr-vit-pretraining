@@ -1,0 +1,6 @@
+metric,grouped_share_multi,naive_share_multi
+qwk,0.998,0.999
+auc_ref,0.998,0.999
+acc,0.998,0.999
+macro_f1,0.998,0.999
+ece_ref,0.998,0.999
