@@ -1,5 +1,5 @@
 # Retinal versus general pretraining for DR grading
-
+[![DOI](https://zenodo.org/badge/1470171710.svg)](https://doi.org/10.5281/zenodo.24501710)
 Code for the paper
 
 > Ragab MM, Sarhan [ ], Elshenawwy [ ], Elkholy [ ]. **Deep Learning with Vision Transformers for Diabetic Retinopathy Grading from Fundus Images: A Controlled Cross-Dataset Comparison of Retinal Foundation Models and General Pretraining.** Submitted to *BMC Medical Imaging*, 2026.
