@@ -2,7 +2,7 @@
 [![DOI](https://zenodo.org/badge/1470171710.svg)](https://doi.org/10.5281/zenodo.24501710)
 Code for the paper
 
-> Ragab MM, Sarhan [ ], Elshenawwy [ ], Elkholy [ ]. **Deep Learning with Vision Transformers for Diabetic Retinopathy Grading from Fundus Images: A Controlled Cross-Dataset Comparison of Retinal Foundation Models and General Pretraining.** Submitted to *BMC Medical Imaging*, 2026.
+> Ragab MM, Sarhan AM, Elshenawwy NM, Elkholy AM. **Deep Learning with Vision Transformers for Diabetic Retinopathy Grading from Fundus Images: A Controlled Cross-Dataset Comparison of Retinal Foundation Models and General Pretraining.** Submitted to *BMC Medical Imaging*, 2026.
 
 Six ViT backbones are fine-tuned for five-grade DR grading under one recipe and one training-image budget (20,000 images, 10 epochs, 3 seeds). They are tested on five datasets (EyePACS, APTOS 2019, DDR, DeepDRiD, IDRiD) and on MESSIDOR-2, which is never used for training. All splits are grouped by patient and by near-duplicate image.
 
