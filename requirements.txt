@@ -1,0 +1,13 @@
+# Versions used for the paper (Google Colab, Python 3, CUDA 13.0, NVIDIA L4 24 GB).
+# torch / torchvision were the Colab CUDA 13.0 builds (2.14.1+cu130, 0.29.1+cu130); install the build that matches your CUDA.
+torch==2.14.1
+torchvision==0.29.1
+timm==1.0.31
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.16.3
+pillow==11.3.0
+matplotlib==3.10.0
+huggingface_hub==1.33.0
+safetensors
