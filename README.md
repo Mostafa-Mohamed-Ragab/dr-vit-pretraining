@@ -1,5 +1,5 @@
 # Retinal versus general pretraining for DR grading
-[![DOI](https://zenodo.org/badge/1470171710.svg)](https://doi.org/10.5281/zenodo.24501710)
+
 Code for the paper
 
 > Ragab MM, Sarhan AM, Elshenawwy NM, Elkholy AM. **Deep Learning with Vision Transformers for Diabetic Retinopathy Grading from Fundus Images: A Controlled Cross-Dataset Comparison of Retinal Foundation Models and General Pretraining.** Submitted to *BMC Medical Imaging*, 2026.
@@ -15,12 +15,12 @@ Six ViT backbones are fine-tuned for five-grade DR grading under one recipe and 
 | M5 | ViT-L/14 | RETFound-DINOv2 (MEH-AlzEye; from DINOv2) | `YukunZhou/RETFound_dinov2_meh` (gated), 378 px |
 | M6 | ViT-L/16 | RETFound-MAE (MEH-AlzEye; from ImageNet MAE) | `YukunZhou/RETFound_mae_meh` (gated) |
 
-Protocol A trains on EyePACS and tests on the other datasets. Protocol B (M1-M4) pools four datasets and holds out the fifth.
+Protocol A trains on EyePACS and tests on the other datasets. Protocol B (M1-M4) pools four datasets and holds out the fifth. MESSIDOR-2 predictions of the Protocol B runs exist for seeds 1 and 2 only, so those results are means over two seeds.
 
 ## What is and is not in this repository
 
-- **Included:** all code, the split and duplicate lists (file names only), per-image predictions of every run, and the analysis tables behind every number in the paper.
-- **Not included:** images, grades and model weights. The datasets have to be downloaded from their providers under their own terms (EyePACS: Kaggle competition terms; APTOS 2019: Kaggle, non-commercial research; DDR: CC BY-NC-SA 4.0; DeepDRiD: CC BY-SA 4.0; IDRiD: CC BY 4.0; MESSIDOR-2: ADCIS licence agreement). The RETFound checkpoints are gated on Hugging Face (CC BY-NC 4.0); accept the terms on each model page first.
+- **Included:** all code, the split and duplicate lists (file names only), per-image predictions of every run (class probabilities), and the analysis tables behind every number in the paper.
+- **Not included:** images, grades and fine-tuned model weights (available from the corresponding author on reasonable request where they were kept; several derive from RETFound weights under CC BY-NC 4.0). The datasets have to be downloaded from their providers under their own terms (EyePACS: Kaggle competition terms; APTOS 2019: Kaggle, non-commercial research; DDR: CC BY-NC-SA 4.0; DeepDRiD: CC BY-SA 4.0; IDRiD: CC BY 4.0; MESSIDOR-2: ADCIS licence agreement). The RETFound checkpoints are gated on Hugging Face (CC BY-NC 4.0); accept the terms on each model page first.
 
 ## Setup
 
@@ -64,7 +64,7 @@ Each `unified/<dataset>.csv` has the columns `dataset, image_id, path, label, or
 | 11 | `04_probes/01_linear_probe_M1-M4.py`, `02_linear_probe_M5.py`, `03_linear_probe_M6_and_dataset_identity.py` | ~1.5 h | frozen-feature probes; dataset-identity probes, image-statistics baseline, untrained control, masked control | Results: probes, dataset identity |
 | 12 | `05_analysis/01_final_analysis.py` | GPU or CPU | cluster bootstrap (10,000), paired differences, Holm | all reported CIs and p-values |
 | 13 | `05_analysis/02_duplicate_label_agreement.py`, `03_lr_check_compare.py`, `04_30_epoch_compare.py`, `05_training_times.py` | CPU | supplementary tables | Supplement; Table of training time |
-| 14 | `06_figures/01`-`06` | CPU (06: GPU) | all figures, 300 dpi PNG/PDF/TIFF | Figures 1-18, S1-S16 |
+| 14 | `06_figures/01`-`06` | CPU (06: GPU) | all figures, 300 dpi PNG/PDF/TIFF | Figures 1-12, S1-S22 |
 | 15 | `07_release/export_release_files.py` | CPU | `data/` and `results/` of this repository | Data availability |
 
 Every training script skips finished runs and resumes from its last checkpoint, so it can be re-run after a Colab disconnect.
@@ -75,7 +75,7 @@ Every training script skips finished runs and resumes from its last checkpoint, 
 
 ## Citation
 
-See `CITATION.cff`. Archived version: Zenodo DOI [to be added after the first release].
+See `CITATION.cff`. Archived on Zenodo: https://doi.org/10.5281/zenodo.24501710 (all versions; resolves to the latest).
 
 ## Contact
 

@@ -16,8 +16,8 @@ authors:
     given-names: Amr M.
     affiliation: "Faculty of Engineering, Tanta University"
 license: MIT
-version: "1.0.1"
-date-released: "2026-11-24"
+version: "1.0.2"
+date-released: "2026-11-25"
 repository-code: "https://github.com/Mostafa-Mohamed-Ragab/dr-vit-pretraining"
 doi: 10.5281/zenodo.24501710
 preferred-citation:
