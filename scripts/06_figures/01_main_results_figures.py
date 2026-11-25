@@ -6,7 +6,7 @@ except ImportError:
 
 # 14: main result figures (Figures 2-5 and 5b of the paper). Run AFTER 09_final_analysis_cell.py. CPU, seconds.
 #   fig2_protocolA         QWK and referable AUC, all six models, protocol A (patient-level 95% intervals)
-#   fig3_pooling           protocol B versus A on the same held-out dataset (M1-M4)
+#   fig3_pooling           protocol B versus A: (a) on the held-out dataset, (b) on MESSIDOR-2 (M1-M4)
 #   fig4_messidor2         MESSIDOR-2, A and mean of B
 #   fig5_M3_vs_M4          RETFound-MAE minus its ImageNet MAE control, paired differences
 #   fig5b_objective_vs_data  objective (M5-M6), data (M3-M6), retinal vs ImageNet MAE (M6-M4), M5-M2
@@ -88,27 +88,37 @@ fig.suptitle("Protocol A: trained on EyePACS; mean of 3 seeds, 95% patient-level
 fig.tight_layout(rect=(0, 0.02, 1, 0.95))
 save(fig, "fig2_protocolA")
 
-# ---------------------------------------------------------------- Figure 3: pooled (B) versus single source (A) on the same held-out set
-fig, axes = plt.subplots(1, 4, figsize=(7.4, 3.0), sharey=True)
-for ax, m in zip(axes, MODELS[:4]):     # pooled runs exist for M1-M4 only
-    for yi, h in enumerate(HELD[:4]):
-        ra, rb = get(m, "A", f"ext_{h}", "qwk"), get(m, f"B_{h}", f"ext_{h}", "qwk")
-        if ra is None or rb is None:
-            continue
-        ax.plot([ra["mean"], rb["mean"]], [yi, yi], color="#999999", lw=1)
-        ax.plot(ra["mean"], yi, "o", color="white", mec=COL[m], mew=1.4, ms=6, label="A: EyePACS only" if yi == 0 else None)
-        ax.plot(rb["mean"], yi, "o", color=COL[m], ms=6, label="B: pooled, target dataset held out" if yi == 0 else None)
-    ax.set_yticks(range(4))
-    ax.set_yticklabels(HELD[:4])
-    (None if ax.yaxis_inverted() else ax.invert_yaxis())
-    ax.set_title(m, fontsize=9, fontweight="bold", color=COL[m])
-    ax.set_xlabel("QWK")
-    ax.grid(axis="x", color="#e5e5e5", lw=0.6)
-    ax.set_axisbelow(True)
-h_, l_ = axes[0].get_legend_handles_labels()
-fig.legend(h_, l_, loc="lower center", ncol=2, fontsize=7.5, bbox_to_anchor=(0.5, -0.07))
-fig.suptitle("Pooling at equal budget: open = trained on EyePACS only, filled = pooled datasets", x=0.01, ha="left", fontsize=10, fontweight="bold")
-fig.tight_layout(rect=(0, 0, 1, 0.93))
+# ---------------------------------------------------------------- Figure 3: pooled (B) versus single source (A)
+# (a) on the held-out dataset itself, (b) on MESSIDOR-2 for each B configuration (labelled by the dataset held out).
+# Protocol B MESSIDOR-2 predictions exist for seeds 1 and 2 only, so those means are over two seeds.
+fig, axes = plt.subplots(2, 4, figsize=(7.4, 5.6), gridspec_kw=dict(height_ratios=[4, 5]))
+for j, m in enumerate(MODELS[:4]):     # pooled runs exist for M1-M4 only
+    for row, hs in enumerate([HELD[:4], HELD]):
+        ax = axes[row, j]
+        for yi, h in enumerate(hs):
+            test = f"ext_{h}" if row == 0 else "ext_MESSIDOR2"
+            ra, rb = get(m, "A", test, "qwk"), get(m, f"B_{h}", test, "qwk")
+            if ra is None or rb is None:
+                continue
+            ax.plot([ra["mean"], rb["mean"]], [yi, yi], color="#999999", lw=1, zorder=1)
+            ax.plot(ra["mean"], yi, "o", color="white", mec=COL[m], mew=1.4, ms=6, zorder=2, label="A: EyePACS only" if yi == 0 else None)
+            ax.plot(rb["mean"], yi, "o", color=COL[m], ms=6, zorder=3, label="B: pooled, named dataset held out" if yi == 0 else None)
+        ax.set_yticks(range(len(hs)))
+        ax.set_yticklabels(hs if j == 0 else [])
+        ax.set_ylim(len(hs) - 0.5, -0.5)
+        ax.grid(axis="x", color="#e5e5e5", lw=0.6)
+        ax.set_axisbelow(True)
+        ax.set_xlabel("QWK")
+        ax.margins(x=0.1)
+        if row == 0:
+            ax.set_title(m, fontsize=9, fontweight="bold", color=COL[m])
+axes[0, 0].set_ylabel("Held-out dataset", fontsize=8.5)
+axes[1, 0].set_ylabel("MESSIDOR-2, by dataset\nheld out in B", fontsize=8.5)
+fig.text(0.01, 0.975, "(a) QWK on the held-out dataset", fontweight="bold", fontsize=9.5)
+fig.text(0.01, 0.535, "(b) QWK on MESSIDOR-2", fontweight="bold", fontsize=9.5)
+h_, l_ = axes[0, 0].get_legend_handles_labels()
+fig.legend(h_, l_, loc="lower center", ncol=2, fontsize=8, bbox_to_anchor=(0.5, -0.005))
+fig.tight_layout(rect=(0, 0.04, 1, 0.965), h_pad=3.2)
 save(fig, "fig3_pooling")
 
 # ---------------------------------------------------------------- Figure 4: MESSIDOR-2 (clean external test), A and B
