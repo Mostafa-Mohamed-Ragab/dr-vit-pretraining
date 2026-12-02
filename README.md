@@ -64,10 +64,15 @@ Each `unified/<dataset>.csv` has the columns `dataset, image_id, path, label, or
 | 11 | `04_probes/01_linear_probe_M1-M4.py`, `02_linear_probe_M5.py`, `03_linear_probe_M6_and_dataset_identity.py` | ~1.5 h | frozen-feature probes; dataset-identity probes, image-statistics baseline, untrained control, masked control | Results: probes, dataset identity |
 | 12 | `05_analysis/01_final_analysis.py` | GPU or CPU | cluster bootstrap (10,000), paired differences, Holm | all reported CIs and p-values |
 | 13 | `05_analysis/02_duplicate_label_agreement.py`, `03_lr_check_compare.py`, `04_30_epoch_compare.py`, `05_training_times.py` | CPU | supplementary tables | Supplement; Table of training time |
-| 14 | `06_figures/01`-`06` | CPU (06: GPU) | all figures, 300 dpi PNG/PDF/TIFF | Figures 1-12, S1-S22 |
+| 14 | `06_figures/01`-`06` | CPU (06: GPU) | all figures, 300 dpi PNG/PDF/TIFF | Figures 1-12, S1-S22 (S23: `case_study_tmil/01`) |
 | 15 | `07_release/export_release_files.py` | CPU | `data/` and `results/` of this repository | Data availability |
+| 16 | `case_study_tmil/01`-`05` | CPU, L4 and A100 | case study on a published APTOS model | Methods: Case study; Results 3.7; Tables 5-6; Figure S23 |
 
 Every training script skips finished runs and resumes from its last checkpoint, so it can be re-run after a Colab disconnect.
+
+## Case study: a published APTOS model on deduplicated data
+
+`case_study_tmil/` re-evaluates TMIL (Yang et al., IEEE Access 2024), which reports 85.6% accuracy on APTOS 2019 with a random image-level split, on APTOS 2019 cleaned with the duplicate detection of this repository, and compares it with RETFound-DINOv2 (M5) used as TMIL's tile encoder (M5-MIL). It covers the case study in the Methods, Section 3.7 and Tables 5 and 6 of the paper, and Figure S23 of Additional file 1. Scripts, per-run results and split lists (file names only) are in that folder; see its README.
 
 ## Reproducing the numbers without retraining
 
